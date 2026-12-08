@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Headless copy of segmapper/launch/kitti/kitti_loop_closure.launch: no rviz and no player node
+     (run_demo.sh plays the bag); same parameters (kitti_loop_closure.yaml) and ICP configuration. -->
+<launch>
+  <arg name="bag_file" default="/data/2011_09_30_drive_18.bag"/>
+  <rosparam param="LaserMapper/bag_file" subst_value="True">$(arg bag_file)</rosparam>
+  <rosparam>use_sim_time: true</rosparam>
+  <rosparam command="load" file="$(find segmapper)/launch/kitti/kitti_loop_closure.yaml"/>
+  <!-- the bag is played by run_demo.sh (rosbag play with the clock option) so that the script knows when it ends -->
+  <include file="$(find segmapper)/launch/segmapper.launch">
+    <arg name="icp_configuration_file" value="$(find segmapper)/launch/kitti/icp_dynamic_outdoor.yaml"/>
+    <arg name="icp_input_filters_file" value="$(find segmapper)/launch/kitti/input_filters_outdoor.yaml"/>
+  </include>
+</launch>
